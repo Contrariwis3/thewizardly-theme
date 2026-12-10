@@ -30,7 +30,12 @@
         <li><span class="wrapped-name">{{ .name }}</span> <span class="wrapped-count">{{ .plays }}<span class="visually-hidden"> plays</span></span></li>
         {{ end }}
       </ol>
-      <p class="wrapped-note">{{ lang.FormatNumber 0 $music.artists_heard_once }} of the {{ lang.FormatNumber 0 $music.artists }} passed through the Pavilion exactly once.</p>
+      {{/* Share of the year's songs and artists that were played a single time. */}}
+      <h2 class="wrapped-head" id="wrapped-once">Heard exactly once</h2>
+      <ul class="wrapped-list" aria-labelledby="wrapped-once">
+        <li><span class="wrapped-name">Songs<span class="wrapped-credit">{{ lang.FormatNumber 0 $music.tracks_heard_once }} of {{ lang.FormatNumber 0 $music.tracks }}</span></span> <span class="wrapped-count">{{ math.Round (mul 100 (div (float $music.tracks_heard_once) $music.tracks)) }}%</span></li>
+        <li><span class="wrapped-name">Artists<span class="wrapped-credit">{{ lang.FormatNumber 0 $music.artists_heard_once }} of {{ lang.FormatNumber 0 $music.artists }}</span></span> <span class="wrapped-count">{{ math.Round (mul 100 (div (float $music.artists_heard_once) $music.artists)) }}%</span></li>
+      </ul>
       {{ else }}
       <p class="empty">No music was logged this year.</p>
       {{ end }}
@@ -52,7 +57,6 @@
         <li><span class="wrapped-name"><cite>{{ .title }}</cite></span> <span class="wrapped-count">{{ .hours }} h</span></li>
         {{ end }}
       </ol>
-      <p class="wrapped-note">Tallied by hand, and only the games the keeper can vouch for.</p>
       {{ end }}
     </section>
 
@@ -72,7 +76,7 @@
         </div>
         {{ end }}
       </div>
-      <p class="wrapped-note">The lamps were lit for music on {{ $music.active_days }} days. {{ time.AsTime $music.busiest_day.date | time.Format "January 2" }} burned brightest, with {{ $music.busiest_day.plays }} plays. Hollow days fall outside the ledger.</p>
+      <p class="wrapped-note">The lamps were lit for music on {{ $music.active_days }} days. {{ time.AsTime $music.busiest_day.date | time.Format "January 2" }} burned brightest, with {{ $music.busiest_day.plays }} plays.</p>
 
       <h2 class="wrapped-head" id="wrapped-months">Plays by month</h2>
       {{ $monthPeak := 1 }}{{ range $music.months }}{{ $monthPeak = math.Max $monthPeak . }}{{ end }}
@@ -125,10 +129,6 @@
   <p class="empty">The programme for {{ $year }} hasn’t been printed yet.</p>
   {{ end }}
 
-  {{ with index hugo.Data "wrapped" }}{{ with index . $year }}
-  {{ $music := .music }}
-  <p class="wrapped-colophon">Compiled from the Pavilion’s own ledgers: Maloja for the music, Yamtrack for the screen.{{ if $music.first_day }} The music ledger for {{ $year }} runs from {{ time.AsTime $music.first_day | time.Format "January 2" }} to {{ time.AsTime $music.last_day | time.Format "January 2" }}.{{ end }}</p>
-  {{ end }}{{ end }}
 
   {{ partial "catalog/pavilion-return.html" . }}
 </div>

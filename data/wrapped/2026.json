@@ -7,6 +7,7 @@
     "albums": 456,
     "tracks": 1123,
     "artists_heard_once": 423,
+    "tracks_heard_once": 922,
     "active_days": 105,
     "first_day": "2026-01-08",
     "last_day": "2026-12-06",
