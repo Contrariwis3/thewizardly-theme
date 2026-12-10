@@ -608,6 +608,11 @@
       "date": "2026-08-29"
     },
     {
+      "title": "A Nightmare on Elm Street",
+      "score": 6,
+      "date": "2026-10-17"
+    },
+    {
       "title": "Z-O-M-B-I-E-S 4: Dawn of the Vampires",
       "score": 5.5,
       "date": "2026-02-14"
@@ -621,6 +626,11 @@
       "title": "Hellbound: Hellraiser II",
       "score": 5,
       "date": "2026-10-11"
+    },
+    {
+      "title": "A Nightmare on Elm Street Part 2: Freddy's Revenge",
+      "score": 5,
+      "date": "2026-10-18"
     }
   ],
   "shows": [
@@ -629,12 +639,12 @@
       "episodes": 17
     },
     {
-      "title": "Widow's Bay",
+      "title": "Toast of London",
       "episodes": 10
     },
     {
-      "title": "Toast of London",
-      "episodes": 6
+      "title": "Widow's Bay",
+      "episodes": 10
     },
     {
       "title": "The Mighty Boosh",
