@@ -1,0 +1,135 @@
+{{/* ABOUTME: Wizardly Wrapped (/wrapped/<year>/) — one year's listening and watching printed as a single programme sheet. */}}
+{{/* ABOUTME: Reads data/wrapped/<year>.json (written by scripts/wrapped.py) for the page's `year` param; every chart is plain HTML and CSS. */}}
+{{ define "main" }}
+{{ $year := string .Params.year }}
+{{ $monthNames := slice "January" "February" "March" "April" "May" "June" "July" "August" "September" "October" "November" "December" }}
+<div class="catalog wrapped-page" id="main-content" tabindex="-1">
+  {{ partial "catalog/runhead.html" (dict "vol" "The All-Night Pavilion · the year’s programme" "page" .) }}
+
+  {{ with index hugo.Data "wrapped" }}{{ with index . $year }}
+  {{ $music := .music }}
+  <header class="wrapped-band">
+    <h1 class="wrapped-title">Wizardly Wrapped
+      <span class="wrapped-span">The year {{ $year }}{{ with $music.first_day }}, {{ time.AsTime . | time.Format "January 2" }} to {{ time.AsTime $music.last_day | time.Format "January 2" }}{{ end }}</span>
+    </h1>
+    <dl class="wrapped-figures">
+      <div><dt>plays</dt><dd>{{ lang.FormatNumber 0 $music.plays }}</dd></div>
+      <div><dt>artists</dt><dd>{{ lang.FormatNumber 0 $music.artists }}</dd></div>
+      <div><dt>albums</dt><dd>{{ lang.FormatNumber 0 $music.albums }}</dd></div>
+      <div><dt>films</dt><dd>{{ len .films }}</dd></div>
+      <div><dt>shows</dt><dd>{{ len .shows }}</dd></div>
+    </dl>
+  </header>
+
+  <div class="wrapped-cols">
+    <section class="wrapped-col" aria-labelledby="wrapped-artists">
+      <h2 class="wrapped-head" id="wrapped-artists">Artists</h2>
+      {{ with $music.top_artists }}
+      <ol class="wrapped-list wrapped-list--bill">
+        {{ range . }}
+        <li><span class="wrapped-name">{{ .name }}</span> <span class="wrapped-count">{{ .plays }}<span class="visually-hidden"> plays</span></span></li>
+        {{ end }}
+      </ol>
+      <p class="wrapped-note">{{ lang.FormatNumber 0 $music.artists_heard_once }} of the {{ lang.FormatNumber 0 $music.artists }} passed through the Pavilion exactly once.</p>
+      {{ else }}
+      <p class="empty">No music was logged this year.</p>
+      {{ end }}
+
+      {{ with $music.top_albums }}
+      <h2 class="wrapped-head" id="wrapped-albums">Albums</h2>
+      <ol class="wrapped-list" aria-labelledby="wrapped-albums">
+        {{ range . }}
+        <li><span class="wrapped-name"><cite>{{ .title }}</cite>{{ with .artist }}<span class="wrapped-credit">{{ . }}</span>{{ end }}</span> <span class="wrapped-count">{{ .plays }}<span class="visually-hidden"> plays</span></span></li>
+        {{ end }}
+      </ol>
+      {{ end }}
+
+      {{/* Hours come from a hand-kept ledger: no tracker here records playtime by date. */}}
+      {{ with .games }}
+      <h2 class="wrapped-head wrapped-head--break" id="wrapped-games">Games, by hours played</h2>
+      <ol class="wrapped-list" aria-labelledby="wrapped-games">
+        {{ range . }}
+        <li><span class="wrapped-name"><cite>{{ .title }}</cite></span> <span class="wrapped-count">{{ .hours }} h</span></li>
+        {{ end }}
+      </ol>
+      <p class="wrapped-note">Tallied by hand, and only the games the keeper can vouch for.</p>
+      {{ end }}
+    </section>
+
+    <section class="wrapped-col">
+      {{ if $music.plays }}
+      <h2 class="wrapped-head" id="wrapped-days">Every day of the year</h2>
+      {{/* One row a month, one cell a day. A day's fill is the square root of its share
+           of the busiest day, so a single play still shows beside a 98-play day. */}}
+      {{ $peak := $music.busiest_day.plays }}
+      <div class="wrapped-calendar" role="img" aria-label="Plays for each day of {{ $year }}: music on {{ $music.active_days }} days, the most on {{ time.AsTime $music.busiest_day.date | time.Format "January 2" }} with {{ $music.busiest_day.plays }} plays.">
+        {{ range $m, $days := $music.days }}
+        <div class="wrapped-month" aria-hidden="true">
+          <span class="wrapped-month-name">{{ substr (index $monthNames $m) 0 3 }}</span>
+          {{/* Days before the first play or after the last are outside the record, not
+               silent: they are drawn hollow. ISO dates compare correctly as strings. */}}
+          {{ range $d, $plays := $days }}{{ $date := printf "%s-%02d-%02d" $year (add $m 1) (add $d 1) }}<i{{ if or (lt $date $music.first_day) (gt $date $music.last_day) }} class="wrapped-unrecorded"{{ else if $plays }} style="--fill: {{ add 25 (mul 75 (math.Sqrt (div (float $plays) $peak))) | math.Round }}%"{{ end }}></i>{{ end }}
+        </div>
+        {{ end }}
+      </div>
+      <p class="wrapped-note">The lamps were lit for music on {{ $music.active_days }} days. {{ time.AsTime $music.busiest_day.date | time.Format "January 2" }} burned brightest, with {{ $music.busiest_day.plays }} plays. Hollow days fall outside the ledger.</p>
+
+      <h2 class="wrapped-head" id="wrapped-months">Plays by month</h2>
+      {{ $monthPeak := 1 }}{{ range $music.months }}{{ $monthPeak = math.Max $monthPeak . }}{{ end }}
+      <ol class="wrapped-bars" aria-labelledby="wrapped-months">
+        {{ range $m, $plays := $music.months }}
+        <li style="--bar: {{ if $plays }}{{ math.Max 2 (mul 100 (div (float $plays) $monthPeak)) | math.Round }}{{ else }}0{{ end }}%"><span class="visually-hidden">{{ index $monthNames $m }}: {{ $plays }} plays</span></li>
+        {{ end }}
+      </ol>
+      <div class="wrapped-axis" aria-hidden="true">{{ range $monthNames }}<span>{{ substr . 0 1 }}</span>{{ end }}</div>
+
+      <h2 class="wrapped-head" id="wrapped-hours">Hour of the day</h2>
+      {{ $hourPeak := 1 }}{{ range $music.hours }}{{ $hourPeak = math.Max $hourPeak . }}{{ end }}
+      <ol class="wrapped-bars wrapped-bars--hours" aria-labelledby="wrapped-hours">
+        {{ range $h, $plays := $music.hours }}
+        <li style="--bar: {{ if $plays }}{{ math.Max 2 (mul 100 (div (float $plays) $hourPeak)) | math.Round }}{{ else }}0{{ end }}%"><span class="visually-hidden">{{ if eq $h 0 }}12 a.m.{{ else if lt $h 12 }}{{ $h }} a.m.{{ else if eq $h 12 }}12 p.m.{{ else }}{{ sub $h 12 }} p.m.{{ end }}: {{ $plays }} plays</span></li>
+        {{ end }}
+      </ol>
+      <div class="wrapped-axis wrapped-axis--hours" aria-hidden="true"><span>midnight</span><span>6 a.m.</span><span>noon</span><span>6 p.m.</span></div>
+      {{ end }}
+
+      {{ with .shows }}
+      <h2 class="wrapped-head wrapped-head--break" id="wrapped-shows">Shows, by episodes watched</h2>
+      <ol class="wrapped-list" aria-labelledby="wrapped-shows">
+        {{ range . }}
+        <li><span class="wrapped-name"><cite>{{ .title }}</cite></span> <span class="wrapped-count">{{ .episodes }} ep.</span></li>
+        {{ end }}
+      </ol>
+      {{ end }}
+    </section>
+
+    <section class="wrapped-col" aria-labelledby="wrapped-films">
+      <h2 class="wrapped-head" id="wrapped-films">Films, with my score</h2>
+      {{ with .films }}
+      {{/* A film that alone holds the top score leads the column, like the top artist. */}}
+      {{ $lead := false }}
+      {{ if and (gt (len .) 1) (index . 0).score }}{{ $lead = gt (index . 0).score (default 0 (index . 1).score) }}{{ end }}
+      <ol class="wrapped-list{{ if $lead }} wrapped-list--bill{{ end }}">
+        {{ range . }}
+        <li><span class="wrapped-name"><cite>{{ .title }}</cite></span>{{ with .score }} <span class="wrapped-count">{{ . }}<span class="visually-hidden"> out of 10</span></span>{{ end }}</li>
+        {{ end }}
+      </ol>
+      {{ else }}
+      <p class="empty">No films were logged this year.</p>
+      {{ end }}
+    </section>
+  </div>
+  {{ else }}
+  <p class="empty">The programme for {{ $year }} hasn’t been printed yet.</p>
+  {{ end }}{{ else }}
+  <p class="empty">The programme for {{ $year }} hasn’t been printed yet.</p>
+  {{ end }}
+
+  {{ with index hugo.Data "wrapped" }}{{ with index . $year }}
+  {{ $music := .music }}
+  <p class="wrapped-colophon">Compiled from the Pavilion’s own ledgers: Maloja for the music, Yamtrack for the screen.{{ if $music.first_day }} The music ledger for {{ $year }} runs from {{ time.AsTime $music.first_day | time.Format "January 2" }} to {{ time.AsTime $music.last_day | time.Format "January 2" }}.{{ end }}</p>
+  {{ end }}{{ end }}
+
+  {{ partial "catalog/pavilion-return.html" . }}
+</div>
+{{ end }}

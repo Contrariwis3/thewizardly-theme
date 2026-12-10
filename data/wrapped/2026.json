@@ -1,0 +1,677 @@
+{
+  "year": 2026,
+  "timezone": "America/Chicago",
+  "music": {
+    "plays": 1404,
+    "artists": 644,
+    "albums": 456,
+    "tracks": 1123,
+    "artists_heard_once": 423,
+    "active_days": 105,
+    "first_day": "2026-01-08",
+    "last_day": "2026-12-06",
+    "busiest_day": {
+      "date": "2026-01-09",
+      "plays": 98
+    },
+    "top_artists": [
+      {
+        "name": "The Weeknd",
+        "plays": 71
+      },
+      {
+        "name": "Elvis Presley",
+        "plays": 54
+      },
+      {
+        "name": "Daði Freyr",
+        "plays": 47
+      },
+      {
+        "name": "Linkin Park",
+        "plays": 36
+      },
+      {
+        "name": "New Kids on the Block",
+        "plays": 36
+      },
+      {
+        "name": "[Disney]",
+        "plays": 31
+      },
+      {
+        "name": "Daft Punk",
+        "plays": 30
+      },
+      {
+        "name": "Kavinsky",
+        "plays": 29
+      },
+      {
+        "name": "Martin Miller",
+        "plays": 28
+      },
+      {
+        "name": "Eh440",
+        "plays": 26
+      }
+    ],
+    "top_albums": [
+      {
+        "title": "Happiest Homecoming on Earth: The Official Album of the Disneyland Resort",
+        "artist": "[Disney]",
+        "plays": 34
+      },
+      {
+        "title": "Still Kids",
+        "artist": "New Kids on the Block",
+        "plays": 33
+      },
+      {
+        "title": "Stranger Things: Soundtrack From the Netflix Series, Season 4",
+        "artist": "Various Artists",
+        "plays": 33
+      },
+      {
+        "title": "Too Much Not Enough",
+        "artist": "Daði Freyr",
+        "plays": 29
+      },
+      {
+        "title": "After Hours",
+        "artist": "The Weeknd",
+        "plays": 28
+      }
+    ],
+    "days": [
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        13,
+        98,
+        81,
+        11,
+        0,
+        1,
+        0,
+        0,
+        0,
+        5,
+        64,
+        24,
+        19,
+        28,
+        12,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        67,
+        4,
+        5
+      ],
+      [
+        5,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        14,
+        0,
+        0,
+        0,
+        6,
+        25,
+        28,
+        0,
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        13,
+        2,
+        23,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        44,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        4,
+        31,
+        1,
+        0,
+        0,
+        2,
+        0,
+        0,
+        29,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        18,
+        13,
+        0,
+        0,
+        0,
+        0,
+        4,
+        11,
+        0,
+        0,
+        42,
+        24,
+        6,
+        14,
+        1,
+        33,
+        28,
+        0,
+        0
+      ],
+      [
+        18,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        18,
+        5,
+        0,
+        1,
+        3,
+        0,
+        0,
+        0,
+        41,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        1,
+        41
+      ],
+      [
+        3,
+        0,
+        0,
+        5,
+        36,
+        12,
+        7,
+        6,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        13,
+        0,
+        2,
+        9,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        10,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        20,
+        0,
+        3,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        4,
+        0,
+        0,
+        0,
+        0,
+        10,
+        23,
+        0,
+        0,
+        16,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        10,
+        0,
+        12,
+        1,
+        0,
+        0
+      ],
+      [
+        15,
+        34,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        10,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        9,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        4,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        6,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        43,
+        12,
+        33,
+        25,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "months": [
+      433,
+      81,
+      149,
+      195,
+      131,
+      95,
+      89,
+      27,
+      74,
+      3,
+      14,
+      113
+    ],
+    "hours": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      6,
+      96,
+      133,
+      119,
+      100,
+      129,
+      123,
+      68,
+      76,
+      77,
+      104,
+      80,
+      128,
+      82,
+      57,
+      25,
+      1,
+      0
+    ]
+  },
+  "films": [
+    {
+      "title": "The Big Lebowski",
+      "score": 10,
+      "date": "2026-06-21"
+    },
+    {
+      "title": "The Joy Luck Club",
+      "score": 9,
+      "date": "2026-06-24"
+    },
+    {
+      "title": "Dune: Part Two",
+      "score": 9,
+      "date": "2026-11-14"
+    },
+    {
+      "title": "Crazy Rich Asians",
+      "score": 8,
+      "date": "2026-06-10"
+    },
+    {
+      "title": "KPop Demon Hunters",
+      "score": 8,
+      "date": "2026-08-30"
+    },
+    {
+      "title": "Project Hail Mary",
+      "score": 8,
+      "date": "2026-08-30"
+    },
+    {
+      "title": "Dune",
+      "score": 8,
+      "date": "2026-11-14"
+    },
+    {
+      "title": "The Lord of the Rings: The Fellowship of the Ring",
+      "score": 8,
+      "date": "2026-11-26"
+    },
+    {
+      "title": "The Lord of the Rings: The Return of the King",
+      "score": 8,
+      "date": "2026-11-26"
+    },
+    {
+      "title": "The Lord of the Rings: The Two Towers",
+      "score": 8,
+      "date": "2026-11-26"
+    },
+    {
+      "title": "Zootopia 2",
+      "score": 7,
+      "date": "2026-06-13"
+    },
+    {
+      "title": "Legally Blonde",
+      "score": 7,
+      "date": "2026-06-20"
+    },
+    {
+      "title": "Casablanca",
+      "score": 7,
+      "date": "2026-06-22"
+    },
+    {
+      "title": "Toy Story 2",
+      "score": 7,
+      "date": "2026-08-08"
+    },
+    {
+      "title": "Pirates of the Caribbean: Dead Man's Chest",
+      "score": 7,
+      "date": "2026-08-30"
+    },
+    {
+      "title": "Pirates of the Caribbean: The Curse of the Black Pearl",
+      "score": 7,
+      "date": "2026-08-30"
+    },
+    {
+      "title": "Fire in the Sky",
+      "score": 6,
+      "date": "2026-01-29"
+    },
+    {
+      "title": "The Karate Kid",
+      "score": 6,
+      "date": "2026-08-29"
+    },
+    {
+      "title": "Z-O-M-B-I-E-S 4: Dawn of the Vampires",
+      "score": 5.5,
+      "date": "2026-02-14"
+    },
+    {
+      "title": "Z-O-M-B-I-E-S 2",
+      "score": 5,
+      "date": "2026-02-12"
+    },
+    {
+      "title": "Hellbound: Hellraiser II",
+      "score": 5,
+      "date": "2026-10-11"
+    }
+  ],
+  "shows": [
+    {
+      "title": "Zombies: The Re-Animated Series",
+      "episodes": 17
+    },
+    {
+      "title": "Widow's Bay",
+      "episodes": 10
+    },
+    {
+      "title": "Toast of London",
+      "episodes": 6
+    },
+    {
+      "title": "The Mighty Boosh",
+      "episodes": 5
+    },
+    {
+      "title": "Star Trek: The Next Generation",
+      "episodes": 3
+    }
+  ],
+  "games": [
+    {
+      "title": "No Man's Sky",
+      "hours": 47
+    },
+    {
+      "title": "Subnautica: Below Zero",
+      "hours": 19.5
+    },
+    {
+      "title": "Tiny Bookshop",
+      "hours": 17.2
+    },
+    {
+      "title": "Dune: Awakening",
+      "hours": 16.3
+    },
+    {
+      "title": "Raccoin",
+      "hours": 6.9
+    },
+    {
+      "title": "Discounty",
+      "hours": 4.3
+    },
+    {
+      "title": "Rhythm Doctor",
+      "hours": 3.2
+    }
+  ]
+}
