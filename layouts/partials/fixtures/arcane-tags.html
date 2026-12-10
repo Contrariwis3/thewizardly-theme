@@ -8,7 +8,7 @@
     {{/* A random sample — the full taxonomy can run long (and unhinged), so each
          build surfaces a different 6; the rest live at /categories/. */}}
     {{ range first 6 (shuffle $list) }}
-    <a class="tag" href="{{ .Permalink }}"><i class="ph ph-sparkle" aria-hidden="true"></i> {{ .Title }}</a>
+    <a class="tag" href="{{ .Permalink }}"><i class="ph ph-star-four" aria-hidden="true"></i> {{ .Title }}</a>
     {{ end }}
   </div>
   {{ if gt (len $list) 6 }}

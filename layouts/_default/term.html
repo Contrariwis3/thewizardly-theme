@@ -6,7 +6,7 @@
 
   {{ $scrolls := where .Pages "Type" "post" }}
   {{ $n := len $scrolls }}
-  <h2 class="catalog-rubric"><i class="ph ph-sparkle" aria-hidden="true"></i> {{ .Title }}</h2>
+  <h2 class="catalog-rubric"><i class="ph ph-star-four" aria-hidden="true"></i> {{ .Title }}</h2>
   <p class="arcana-dek">{{ $n }} scroll{{ if ne $n 1 }}s{{ end }} filed under this arcanum</p>
 
   {{ partial "catalog/scroll-ledger.html" (dict "pages" $scrolls) }}

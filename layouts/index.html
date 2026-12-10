@@ -19,7 +19,6 @@
   <div class="catalog-top">
     {{ with $feature }}
     <article class="feature{{ if not .Title }} feature--micro{{ end }}">
-      <span class="catalog-fig"><span class="catalog-fig-n">Plate I</span> · <span class="catalog-fig-t">The latest scroll</span> · <span class="catalog-fig-live"><i class="ph-fill ph-circle" aria-hidden="true"></i> now broadcasting</span></span>
       {{ if .Title }}<h2 class="feature-title">{{ .Title }}</h2>{{ end }}
       <div class="arcane-timestamp">
         <span class="timestamp-icon"><i class="ph-fill ph-circle" aria-hidden="true"></i></span> Inscribed on <a href="{{ .Permalink }}" class="permalink" title="Permanent link to this scroll"><time datetime="{{ .Date.Format "2006-01-02 15:04:05 -0700" }}">{{ .Date.Format "January 2, 2006" }}</time></a>
@@ -81,7 +80,7 @@
       {{ if gt (len $categories) 0 }}
       <div class="post-tags">
         {{ range $categories }}
-        <a class="tag" href="{{ .Permalink }}"><i class="ph ph-sparkle" aria-hidden="true"></i> {{ .LinkTitle }}</a>
+        <a class="tag" href="{{ .Permalink }}"><i class="ph ph-star-four" aria-hidden="true"></i> {{ .LinkTitle }}</a>
         {{ end }}
       </div>
       {{ end }}

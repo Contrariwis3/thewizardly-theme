@@ -5,10 +5,6 @@
 <div class="reading" id="main-content" tabindex="-1">
   {{ partial "catalog/runhead.html" (dict "vol" "The All-Night Pavilion · the reading room" "page" .) }}
 <article class="reading-plate{{ if not .Title }} reading-plate--micro{{ end }}">
-  <span class="catalog-fig">
-    <span class="catalog-fig-n">Scroll</span>{{ with (.GetTerms "categories") }} · <span class="catalog-fig-t">{{ (index . 0).LinkTitle }}</span>{{ end }}
-  </span>
-
   {{ if .Title }}
   <h1 class="plate-title">{{ .Title }}</h1>
   <div class="arcane-timestamp">
